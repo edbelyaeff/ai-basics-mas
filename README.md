@@ -77,9 +77,9 @@ opencode                 # открыть папку ai-basics-mas
 
 Модель подключается через OpenAI-совместимый API Cloud.ru: `https://foundation-models.api.cloud.ru/v1`. Провайдер `cloudru` описан в `opencode.json` (`package: @opencode/ai/providers/openai-compatible`).
 
-- **Ключ в репозиторий не попадает.** Он вводится в OpenCode: `/connect` → **Other** → Provider ID `cloudru` → вставить Key Secret (или задаётся переменной окружения `CLOUDRU_API_KEY`).
+- **Ключ в репозиторий не попадает.** Он задаётся в глобальном `~/.config/opencode/opencode.json` (поле `providers.cloudru.settings.apiKey`) или переменной окружения `CLOUDRU_API_KEY`; в проектном `opencode.json` только имя переменной (`env: ["CLOUDRU_API_KEY"]`).
 - **Где взять ключ:** консоль Cloud.ru → AI Factory → Foundation Models → API-ключи → Создать ключ (тип «Сервисный», срок действия 30 дней) → сохранить Key Secret (показывается один раз).
-- **Модели в `opencode.json`** (все с Function Calling по каталогу Cloud.ru): `cloudru/qwen3-coder-next` (по умолчанию), `cloudru/gpt-oss-120b`, `cloudru/gigachat-3-pro`.
+- **Модели в `opencode.json`** (все с Function Calling по каталогу Cloud.ru): `cloudru/qwen3-coder-next` (по умолчанию), `cloudru/gpt-oss-120b`, `cloudru/gigachat-3-pro`, `cloudru/gigachat-4-708b`.
 
 ## 5. Безопасность и этика
 

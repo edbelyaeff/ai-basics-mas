@@ -28,6 +28,12 @@
           "name": "GigaChat 3 Pro (Cloud.ru)",
           "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
           "limit": { "context": 262144, "output": 32768 }
+        },
+        "gigachat-4-708b": {
+          "modelID": "GigaChat/GigaChat-4-708B-A41",
+          "name": "GigaChat 4 708B (Cloud.ru)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 1000000, "output": 32768 }
         }
       }
     }
