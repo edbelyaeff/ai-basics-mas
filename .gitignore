@@ -1,0 +1,14 @@
+# Локальные настройки и ключи доступа — не для репозитория
+.env
+.env.*
+opencode.json
+auth.json
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+
+# Служебные файлы ОС и офисных редакторов
+.DS_Store
+Thumbs.db
+~$*

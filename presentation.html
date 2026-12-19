@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="slides-package-version" content="2.5.17">
+<title>Презентация</title>
+<link data-iskra-resource="reveal-reset-6-0-2" integrity="sha256-OUE8NJD9z4JkJ8Jv9MHuWeqWGgqoUHwYRU4MbclsEtg=" crossorigin="anonymous" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reset.css">
+<link data-iskra-resource="reveal-style-6-0-2" integrity="sha256-YV7oUMu7mKD2iLYO03shgZo/VMnz5vIOM+Y2k6t0oMA=" crossorigin="anonymous" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
+<link data-iskra-resource="fontsource-golos-text-wght" integrity="sha256-Hkh4O2eEc2ABuogPSTVjnOV6Nt3NR11lDQ9J/MzmsbQ=" crossorigin="anonymous" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/golos-text@5.3.0/wght.css">
+<link data-iskra-resource="fontsource-jura-wght" integrity="sha256-NvVpSzKwUIhNplEV9dQ2m+7ItsSZTvdzVjTsXexDHKo=" crossorigin="anonymous" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jura@5.3.0/wght.css">
+<link data-iskra-resource="fontsource-exo-2-wght" integrity="sha256-3AJpWh/QPLYIg0p/MtQC7Rjf1e4P9serC4iC9aSCOec=" crossorigin="anonymous" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/exo-2@5.3.0/wght.css">
+<link data-iskra-resource="fontsource-jetbrains-mono-wght" integrity="sha256-gNkO6aKbhnPE3/2vVYnpiBQpUhjTcaYiepqR1WMlD28=" crossorigin="anonymous" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.0/wght.css">
+<style>
+  :root {
+    --ink: #1c1a18; --paper: #ece7dc; --night: #1c1a18; --night-soft: #2a2724;
+    --accent: #f59e0b; --nav-border: #6b6258;
+    --font-display: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+    --font-text: "Jura Variable", "Jura", system-ui, sans-serif;
+    --font-label: "Exo 2 Variable", "Exo 2", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  }
+  /* В embedded-режиме эта цепочка задаёт высоту viewport; размеры сцены её не заменяют. */
+  html, body { margin: 0; width: 100%; height: 100%; background: transparent; }
+  .reveal-viewport { background: var(--night); }
+  .reveal-viewport:has(.slides section.present[data-theme="light"]) { background: var(--paper); }
+  /* Поля сцены задаёт Reveal.margin; корень занимает всю ширину окна. */
+  body { box-sizing: border-box; font-family: var(--font-text); color: var(--paper); }
+  .reveal { color: var(--paper); font-size: 32px; }
+  .reveal .slides { text-align: left; }
+  .reveal .slides section { box-sizing: border-box; height: 100%; padding: 0; color: var(--paper); background: var(--night); }
+  .reveal .slides section[data-theme="light"] { color: var(--ink); background: var(--paper); --accent: #dd8d05; }
+  .reveal .slides section .slide-content { box-sizing: border-box; width: 100%; height: 100%; padding: 120px; position: relative; }
+  .reveal h1, .reveal h2 { margin: 24px 0 44px; font-family: var(--font-display); font-size: 112px; line-height: .9; font-weight: 700; letter-spacing: -.055em; text-transform: uppercase; }
+  .reveal p { margin: 24px 0; font-family: var(--font-text); line-height: 1.18; }
+  .reveal h2 { font-size: 88px; margin: 16px 0 32px; }
+  .reveal .label { font-family: var(--font-label); font-size: .7em; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+  .reveal .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .reveal :focus-visible { outline: 4px solid var(--accent); outline-offset: 8px; }
+  /* Панель навигации редактируется как часть дизайна; размеры относятся к окну. */
+  .reveal {
+    --nav-surface: var(--night-soft); --nav-ink: var(--paper); --nav-accent: var(--accent);
+    --nav-track: var(--nav-border); --nav-radius: 4px;
+    --nav-width: 340px; --nav-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  .reveal:has(section.present[data-theme="light"]) {
+    --nav-surface: var(--paper); --nav-ink: var(--ink); --nav-accent: #dd8d05;
+    --nav-track: #b9aa95; --nav-border: #c8bcaa;
+  }
+  .reveal .deck-navigation {
+    position: absolute; z-index: 30; right: 24px; bottom: var(--nav-bottom);
+    box-sizing: border-box; width: min(var(--nav-width), calc(100% - 32px)); height: 58px;
+    display: grid; grid-template-columns: 44px 58px minmax(32px, 1fr) 44px; gap: 8px; align-items: center;
+    padding: 6px; border: 1px solid var(--nav-border); border-radius: var(--nav-radius);
+    color: var(--nav-ink); background: var(--nav-surface);
+    box-shadow: 0 8px 32px color-mix(in srgb, var(--ink) 20%, transparent);
+  }
+  .reveal .deck-navigation .controls { display: contents !important; color: inherit; }
+  .reveal .deck-navigation .controls button {
+    position: static; grid-row: 1; display: grid; place-items: center; width: 44px; height: 44px;
+    padding: 0; border: 0; border-radius: 50%; color: inherit; background: transparent; transform: none;
+    transition: background-color 180ms, color 180ms, box-shadow 180ms;
+  }
+  .reveal .deck-navigation .navigate-left { grid-column: 1; }
+  .reveal .deck-navigation .navigate-right { grid-column: 4; }
+  .reveal .deck-navigation .controls :is(.navigate-up, .navigate-down) { display: none; }
+  .reveal .deck-navigation .controls button.enabled { opacity: 1; }
+  .reveal .deck-navigation .controls button:enabled:hover { background: color-mix(in srgb, var(--nav-accent) 12%, transparent); color: var(--nav-accent); }
+  .reveal .deck-navigation .controls button:enabled:active { background: color-mix(in srgb, var(--nav-accent) 22%, transparent); box-shadow: inset 0 0 0 1px var(--nav-accent); }
+  .reveal .deck-navigation .controls button:disabled { visibility: visible; opacity: 0.3; cursor: default; }
+  .reveal .deck-navigation .controls-arrow { font-size: 8px; }
+  .reveal .deck-navigation :focus-visible { outline: 2px solid var(--nav-accent); outline-offset: 1px; }
+  .reveal .deck-navigation .slide-number {
+    position: static; grid-column: 2; grid-row: 1; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; color: inherit;
+    font: 500 16px/1 var(--font-mono); font-variant-numeric: tabular-nums; text-align: center;
+  }
+  .reveal .deck-navigation .slide-number a { display: block; padding: 14px 0; border-radius: 8px; text-decoration: none; }
+  .reveal .deck-navigation .progress {
+    position: relative; grid-column: 3; grid-row: 1; width: 100%; height: 44px; bottom: auto;
+    color: var(--nav-accent); background: transparent; box-shadow: none; cursor: pointer;
+  }
+  .reveal .deck-navigation .progress::before, .reveal .deck-navigation .progress span {
+    position: absolute; top: 20px; left: 0; width: 100%; height: 4px; border-radius: 999px;
+  }
+  .reveal .deck-navigation .progress::before { content: ""; background: var(--nav-track); }
+  .reveal .deck-navigation .progress span { background: currentColor; }
+  /* Первый тезис доступен ещё до загрузки движка и при отсутствии сети. */
+  .reveal:not(.ready) { overflow: auto; }
+  .reveal:not(.ready) .slides { position: static; width: 100%; height: auto; margin: 0; transform: none; }
+  .reveal:not(.ready) .slides > section:first-child { display: block; position: static; }
+  .reveal:not(.ready) .slides section .slide-content { height: auto; padding: clamp(24px, 6vw, 120px); }
+  .reveal:not(.ready) h1 { font-size: clamp(32px, 6vw, 100px); }
+  .reveal:not(.ready) p { font-size: clamp(18px, 3vw, 40px); }
+  /* ── Авторская композиция ── */
+  .reveal .slide-content { display: flex; flex-direction: column; }
+  .reveal .t { margin: 8px 0 28px; font-family: var(--font-display); font-weight: 700; letter-spacing: -.04em; line-height: .95; text-transform: uppercase; }
+  .reveal .t.xl { font-size: 108px; }
+  .reveal .t.lg { font-size: 78px; }
+  .reveal .t.md { font-size: 56px; margin-bottom: 22px; }
+  .reveal .lead { font-size: 40px; line-height: 1.2; max-width: 1500px; color: color-mix(in srgb, var(--paper) 92%, transparent); }
+  .reveal [data-theme="light"] .lead { color: color-mix(in srgb, var(--ink) 90%, transparent); }
+  .reveal .accent { color: var(--accent); }
+  .reveal .fill { flex: 1; min-height: 0; }
+  .reveal .grow { margin-top: auto; }
+  .reveal .chip { display: inline-flex; align-items: center; gap: 12px; padding: 8px 18px; border: 1px solid var(--nav-border); border-radius: 999px; font-family: var(--font-label); font-size: 22px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .reveal .chip b { color: var(--accent); font-weight: 700; }
+  .reveal .code { font-family: var(--font-mono); font-size: 26px; line-height: 1.34; white-space: pre; margin: 0; padding: 26px 30px; border-radius: 10px; background: color-mix(in srgb, var(--paper) 6%, transparent); border: 1px solid color-mix(in srgb, var(--nav-border) 60%, transparent); overflow: hidden; }
+  [data-theme="light"] .reveal .code, .reveal [data-theme="light"] .code { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .reveal .code .err { color: #ff6b5e; }
+  .reveal [data-theme="light"] .code .err { color: #c8361f; }
+  .reveal .code .ok { color: var(--accent); }
+  .reveal .code .cm { color: color-mix(in srgb, var(--paper) 45%, transparent); }
+  .reveal [data-theme="light"] .code .cm { color: color-mix(in srgb, var(--ink) 48%, transparent); }
+  .reveal .out { display: flex; align-items: center; gap: 18px; margin-top: 16px; font-family: var(--font-mono); font-size: 26px; }
+  .reveal .out .pill { padding: 6px 16px; border-radius: 6px; font-weight: 700; font-size: 22px; letter-spacing: .04em; }
+  .reveal .out .pill.fail { background: color-mix(in srgb, #ff6b5e 22%, transparent); color: #ff8f84; }
+  .reveal .out .pill.pass { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); }
+  .reveal [data-theme="light"] .out .pill.fail { color: #b42a16; }
+  .reveal .tbl { width: 100%; border-collapse: collapse; font-family: var(--font-text); font-size: 25px; }
+  .reveal .tbl th { text-align: left; padding: 12px 14px; font-family: var(--font-label); font-size: 19px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); border-bottom: 2px solid var(--nav-border); }
+  .reveal .tbl td { padding: 14px; border-bottom: 1px solid color-mix(in srgb, var(--nav-border) 50%, transparent); vertical-align: middle; }
+  .reveal .tbl td.mono, .reveal .tbl th.mono { font-family: var(--font-mono); }
+  .reveal .tbl td b { font-weight: 700; }
+  .reveal .yes { color: var(--accent); font-weight: 700; }
+  .reveal .no { color: color-mix(in srgb, var(--paper) 40%, transparent); }
+  .reveal [data-theme="light"] .no { color: color-mix(in srgb, var(--ink) 42%, transparent); }
+  .reveal .flow { display: grid; gap: 14px; }
+  .reveal .node { padding: 18px 22px; border: 1px solid var(--nav-border); border-radius: 10px; background: color-mix(in srgb, var(--paper) 5%, transparent); }
+  .reveal [data-theme="light"] .node { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+  .reveal .node .n { font-family: var(--font-mono); font-size: 25px; font-weight: 700; color: var(--accent); }
+  .reveal .node .d { font-family: var(--font-text); font-size: 21px; line-height: 1.2; margin-top: 4px; }
+  .reveal .node .m { display: inline-block; margin-top: 8px; font-family: var(--font-label); font-size: 15px; letter-spacing: .05em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--nav-border); }
+  .reveal .node.root { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .reveal .arrows { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; color: var(--accent); font-size: 30px; }
+  .reveal .cols4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .reveal .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .reveal .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .reveal .tl { position: relative; padding-left: 46px; }
+  .reveal .tl::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--nav-border); }
+  .reveal .tl .ev { position: relative; padding: 12px 0; }
+  .reveal .tl .ev::before { content: ""; position: absolute; left: -37px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+  .reveal .tl .ev .dt { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--accent); }
+  .reveal .tl .ev .tx { font-family: var(--font-text); font-size: 28px; line-height: 1.16; margin-top: 2px; }
+  .reveal .tl .ev.mute::before { background: var(--nav-border); }
+  .reveal .tl .ev.mute .dt { color: color-mix(in srgb, var(--paper) 55%, transparent); }
+  .reveal [data-theme="light"] .tl .ev.mute .dt { color: color-mix(in srgb, var(--ink) 55%, transparent); }
+  .reveal .panel { padding: 30px 34px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 92%, #000 2%); color: #1c1a18; }
+  .reveal .panel .big { font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1.04; letter-spacing: -.02em; }
+  .reveal .panel .sub { font-family: var(--font-text); font-size: 27px; margin-top: 12px; color: #2a2520; }
+  .reveal .step { display: flex; gap: 18px; align-items: baseline; padding: 9px 0; }
+  .reveal .step .k { flex: 0 0 auto; font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--accent); }
+  .reveal .step .v { font-family: var(--font-text); font-size: 27px; line-height: 1.18; }
+  .reveal .qmark { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: -.04em; line-height: .98; }
+  .reveal .foot { font-family: var(--font-label); font-size: 19px; letter-spacing: .04em; text-transform: uppercase; color: color-mix(in srgb, var(--paper) 50%, transparent); }
+  .reveal [data-theme="light"] .foot { color: color-mix(in srgb, var(--ink) 52%, transparent); }
+  .reveal .fragment.visible { animation: rise 420ms ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 760px) {
+    .reveal .slide-content { padding: 40px 30px; }
+    .reveal .t.xl { font-size: 54px; } .reveal .t.lg { font-size: 42px; } .reveal .t.md { font-size: 32px; }
+    .reveal .lead { font-size: 26px; } .reveal .cols4, .reveal .cols3, .reveal .cols2 { grid-template-columns: 1fr; }
+    .reveal .arrows { display: none; } .reveal .code, .reveal .out { font-size: 18px; } .reveal .tbl { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal *, .reveal *::before, .reveal *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  }
+</style>
+</head>
+<body>
+<main class="reveal" tabindex="0" aria-label="Презентация">
+  <div class="slides">
+    <section data-theme="dark" aria-label="Титул">
+      <div class="slide-content">
+        <span class="label">Базовый модуль по ИИ · 1 курс · 09.03.01 / 09.03.03</span>
+        <h1 class="t xl" style="margin-top:30px">ИИ&nbsp;не&nbsp;заменяет —<br><span class="accent">ИИ&nbsp;усиливает</span></h1>
+        <p class="lead fill">Мультиагентная система-тренажёр: факт о работе кода подтверждает запуск, а не текстовая модель.</p>
+        <div class="grow"><span class="chip">Проект курса&nbsp; <b>сдача 25.12</b></span></div>
+      </div>
+    </section>
+
+    <section data-theme="light" aria-label="Проблема">
+      <div class="slide-content">
+        <span class="label">Проблема</span>
+        <p class="qmark t lg" style="color:var(--ink)">«Зачем мне это учить,<br>если ИИ&nbsp;уже <span class="accent">всё делает»?</span></p>
+        <p class="lead fill" style="margin-top:30px">Первокурсник приходит на модуль с этим вопросом. Языковая модель отвечает уверенно и правдоподобно — и в&nbsp;коде ошибается в деталях, невидимых без запуска. Пока студент не умеет ставить задачу и проверять результат, ИИ для него не инструмент, а оракул.</p>
+        <div class="grow"><span class="foot">Целевая аудитория: студенты двух ИТ-направлений и преподаватель модуля</span></div>
+      </div>
+    </section>
+
+    <section data-theme="dark" aria-label="Ответ системы">
+      <div class="slide-content">
+        <span class="label">Ответ системы</span>
+        <div class="panel fill" style="display:flex;flex-direction:column;justify-content:center">
+          <p class="big">Не спорить с вопросом —<br>дать студенту это пережить.</p>
+          <p class="sub">ИИ ускоряет: набросок, объяснение, подсказка. Факт «работает&nbsp;/ не&nbsp;работает» остаётся за запуском и за человеком, который этот запуск проверяет.</p>
+        </div>
+        <div class="grow cols3" style="margin-top:34px">
+          <div class="node"><div class="n">спецификация</div><div class="d">задаёт студент, не модель</div></div>
+          <div class="node"><div class="n">проверка</div><div class="d">факт из исполнения кода</div></div>
+          <div class="node"><div class="n">ревизия</div><div class="d">найти ошибку до того, как поверил</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-theme="light" aria-label="Архитектура МАС">
+      <div class="slide-content">
+        <span class="label">Архитектура</span>
+        <h2 class="t md" style="color:var(--ink)">Пять агентов, один координатор</h2>
+        <div class="flow fill">
+          <div class="node" style="justify-self:start;width:300px"><span class="n">Студент</span></div>
+          <div style="text-align:center;color:var(--accent);font-size:28px">↓</div>
+          <div class="node root"><span class="n">@coordinator</span> <span class="m">primary</span><div class="d">не решает сам — определяет тип запроса и назначает субагента</div></div>
+          <div class="arrows"><span>↓</span><span>↓</span><span>↓</span><span>↓</span></div>
+          <div class="cols4">
+            <div class="node"><span class="n">@socratic</span><span class="m">subagent</span><div class="d">наводящие вопросы, без готового ответа</div></div>
+            <div class="node"><span class="n">@executor</span><span class="m">subagent</span><div class="d">запускает Python, даёт факт</div></div>
+            <div class="node"><span class="n">@critic</span><span class="m">subagent</span><div class="d">учебная ловушка: найдите ошибку ИИ</div></div>
+            <div class="node"><span class="n">@reviewer</span><span class="m">subagent</span><div class="d">вердикт по рубрике</div></div>
+          </div>
+        </div>
+        <div class="grow"><span class="foot">скиллы: write-then-verify · debug-without-answer · hallucination-hunt</span></div>
+      </div>
+    </section>
+
+    <section data-theme="dark" aria-label="Права агентов">
+      <div class="slide-content">
+        <span class="label">Права · принцип минимальных</span>
+        <h2 class="t md">bash — ровно у одного агента</h2>
+        <table class="tbl fill">
+          <thead><tr><th>Агент</th><th>mode</th><th class="mono">edit</th><th class="mono">bash</th><th class="mono">webfetch</th><th class="mono">task</th></tr></thead>
+          <tbody>
+            <tr><td><b>coordinator</b></td><td class="mono">primary</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono yes">4 sub</td></tr>
+            <tr><td><b>executor</b></td><td class="mono">subagent</td><td class="mono no">✗</td><td class="mono yes">✓</td><td class="mono no">✗</td><td class="mono no">✗</td></tr>
+            <tr><td><b>socratic</b></td><td class="mono">subagent</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td></tr>
+            <tr><td><b>critic</b></td><td class="mono">subagent</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td></tr>
+            <tr><td><b>reviewer</b></td><td class="mono">subagent</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td></tr>
+          </tbody>
+        </table>
+        <div class="grow"><p class="lead" style="font-size:30px">Почему МАС, а не один промпт: <span class="accent">разные роли → разные права</span>. Право исполнять код есть только там, где без него нельзя.</p></div>
+      </div>
+    </section>
+
+    <section data-theme="light" aria-label="Принцип МАС">
+      <div class="slide-content">
+        <span class="label">Почему это система</span>
+        <p class="qmark t lg" style="color:var(--ink)">Больше разнообразие агентов —<br>меньше контекст на&nbsp;каждого.</p>
+        <p class="lead fill" style="margin-top:30px">Один всемогущий промпт не отвечает ни на один сценарий точно. Здесь каждый агент делает одно: <b>socratic</b> — учит думать, <b>executor</b> — даёт факт из Python, <b>critic</b> — тренирует недоверие, <b>reviewer</b> — меряет по рубрике. Координатор их только сводит.</p>
+        <div class="grow"><span class="foot">Рубрика · критерий · ловушка вынесены в references/ — открываются по необходимости</span></div>
+      </div>
+    </section>
+
+    <section data-theme="dark" aria-label="Сценарий 1">
+      <div class="slide-content">
+        <span class="label">Сценарий 1 · «напиши функцию»</span>
+        <h2 class="t md">Сначала спецификация — потом подсказка</h2>
+        <div class="cols2 fill">
+          <div>
+            <p class="code" style="white-space:normal">«Напиши функцию, которая считает средний балл группы»</p>
+            <p class="out"><span class="pill">@coordinator</span> → <span class="accent">@socratic</span></p>
+          </div>
+          <div class="flow" style="grid-template-rows:auto auto auto auto">
+            <div class="step"><span class="k">01</span><span class="v">Вход? тип и пример</span></div>
+            <div class="step"><span class="k">02</span><span class="v">Выход? тип и пример</span></div>
+            <div class="step"><span class="k">03</span><span class="v">Краевой случай?</span></div>
+            <div class="step"><span class="k">04</span><span class="v">Как проверишь?</span></div>
+          </div>
+        </div>
+        <div class="grow panel"><p class="big" style="font-size:36px">Готового кода студент не получает.</p><p class="sub">Навык write-then-verify: 4 поля спецификации заполняет сам студент.</p></div>
+      </div>
+    </section>
+
+    <section data-theme="dark" aria-label="Сценарий 2">
+      <div class="slide-content">
+        <span class="label">Сценарий 2 · «проверь мой код»</span>
+        <h2 class="t md">Работает на примере ≠ корректно</h2>
+        <p class="code">def avg(grades):
+    return sum(grades) / len(grades)</p>
+        <div class="cols2 fill" style="margin-top:24px;align-items:start">
+          <div>
+            <p class="out"><span class="pill pass">OK</span> <span>avg([4,5,3]) → 4.0</span></p>
+            <p class="out"><span class="pill fail">FAIL</span> <span class="err">avg([]) → ZeroDivisionError</span></p>
+            <p class="foot" style="margin-top:18px">@executor запускает — факт, не мнение модели</p>
+          </div>
+          <div class="node"><div class="n">вывод для студента</div><div class="d" style="font-size:25px">ИИ не спросил про пустую группу. Главный вопрос к модели — «какие входы ты не&nbsp;предусмотрел».</div></div>
+        </div>
+        <div class="grow"><p class="lead" style="font-size:30px">@reviewer: уровень <span class="accent">«на доверии»</span> — код работает на общем случае и только.</p></div>
+      </div>
+    </section>
+
+    <section data-theme="light" aria-label="Сценарий 3">
+      <div class="slide-content">
+        <span class="label">Сценарий 3 · «найди ошибку в ответе ИИ» — главный</span>
+        <h2 class="t md" style="color:var(--ink)">ИИ уверенно объяснил неверное</h2>
+        <p class="code">grades = [4, 5, 3, 5]<br>top = grades.sort(reverse=True)<br>print(top)   <span class="cm"># ожидаем [5, 5, 4, 3]</span></p>
+        <p class="out"><span class="pill fail">ФАКТ</span> <span class="err">None</span> <span class="foot">— sort() сортирует на месте, возвращает None</span></p>
+        <div class="fill cols2" style="margin-top:26px;align-items:start">
+          <div class="node"><span class="n">@critic</span><div class="d" style="font-size:24px">«Это учебная ловушка: в&nbsp;ответе ИИ есть ошибка — найдите её». Разбор — только после попытки студента.</div></div>
+          <div class="node"><span class="n">@executor</span><div class="d" style="font-size:24px">Запуск подтверждает None. Студент проверяет сам, а не поверил описанию.</div></div>
+        </div>
+        <div class="grow panel"><p class="big" style="font-size:38px">Прямой ответ на вопрос «зачем учиться».</p><p class="sub">Без своей компетенции студент не может даже проверить ИИ — значит, не может им безопасно пользоваться.</p></div>
+      </div>
+    </section>
+
+    <section data-theme="dark" aria-label="Рубрика">
+      <div class="slide-content">
+        <span class="label">Оценка · references/rubric.md</span>
+        <h2 class="t md">12 баллов, проверяемый критерий</h2>
+        <div class="cols2 fill" style="grid-template-columns:1.15fr .85fr">
+          <table class="tbl">
+            <thead><tr><th>Критерий</th><th class="mono">балл</th></tr></thead>
+            <tbody>
+              <tr><td>Спецификация задачи</td><td class="mono">0–2</td></tr>
+              <tr><td>Корректность решения</td><td class="mono">0–3</td></tr>
+              <tr><td>Проверка и тесты</td><td class="mono">0–3</td></tr>
+              <tr><td>Объяснение своими словами</td><td class="mono">0–2</td></tr>
+              <tr><td>Самостоятельность</td><td class="mono">0–2</td></tr>
+            </tbody>
+          </table>
+          <div class="flow">
+            <div class="node"><span class="n yes">10–12</span><span class="d">в потоке — знает, что проверял</span></div>
+            <div class="node"><span class="n">7–9</span><span class="d">с проверкой</span></div>
+            <div class="node"><span class="n">4–6</span><span class="d">на доверии</span></div>
+            <div class="node"><span class="n">0–3</span><span class="d">оракул — повторил за ИИ</span></div>
+          </div>
+        </div>
+        <div class="grow"><p class="lead" style="font-size:29px">Проверяет не «красоту», а наличие спецификации, запуска и собственного объяснения.</p></div>
+      </div>
+    </section>
+
+    <section data-theme="light" aria-label="Статус проверки">
+      <div class="slide-content">
+        <span class="label">Что уже проверено</span>
+        <h2 class="t md" style="color:var(--ink)">Готово · что осталось до 25.12</h2>
+        <table class="tbl fill">
+          <thead><tr><th>Проверка</th><th>Статус</th></tr></thead>
+          <tbody>
+            <tr><td>Каркас по формату Памятки: README · AGENTS · 5 агентов · 3 скилла</td><td class="yes">✅ собран</td></tr>
+            <tr><td>Структура, mode, имя папки == name у скиллов</td><td class="yes">✅ проверено скриптом</td></tr>
+            <tr><td>Права: bash только у executor, edit/webfetch нигде</td><td class="yes">✅ проверено скриптом</td></tr>
+            <tr><td>Python-выводы всех кейсов-ловушек</td><td class="yes">✅ выполнены в Python</td></tr>
+            <tr><td>Живой прогон сценариев в OpenCode</td><td style="color:#b42a16">⚠️ на вашей машине</td></tr>
+            <tr><td>Финальный формат сдачи</td><td style="color:#b42a16">⏳ ждём ответ куратора</td></tr>
+          </tbody>
+        </table>
+        <div class="grow"><span class="foot">OpenCode в песочнице Искры недоступен — прогон выполняется на вашей машине</span></div>
+      </div>
+    </section>
+
+    <section data-theme="dark" aria-label="План до сдачи">
+      <div class="slide-content">
+        <span class="label">Дорожная карта · 6 дней</span>
+        <h2 class="t md">К 25.12 — рабочий прогон и репозиторий</h2>
+        <div class="tl fill">
+          <div class="ev"><span class="dt">19.12</span><div class="tx">Сегодня · каркас МАС и материалы готовы</div></div>
+          <div class="ev"><span class="dt">20–21.12</span><div class="tx">Прогон в OpenCode: 3 сценария + ловушки на своих данных</div></div>
+          <div class="ev"><span class="dt">22.12, 09:00</span><div class="tx">Консультация · прототип, схема архитектуры, вопрос по формату</div></div>
+          <div class="ev"><span class="dt">23–24.12</span><div class="tx">Презентация-выжимка и доупаковка репозитория</div></div>
+          <div class="ev"><span class="dt">25.12</span><div class="tx">Сдача · GIT-репозиторий + презентация + демо-прогон</div></div>
+        </div>
+        <div class="grow panel"><p class="big" style="font-size:40px">ИИ ускоряет. Проверка — за человеком.</p><p class="sub">Вендор: OpenCode · РФ-контур по моделям · ПДн студентов не участвуют</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script data-iskra-resource="reveal-6-0-2" integrity="sha256-qhu78mF7I6YjsjYSyzxb22PeUS5lK/IPz6gysEXTeEQ=" crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js"></script>
+<script>
+(async () => {
+  const deck = Reveal;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let restoring = true;
+
+  function synchronizeFocus() {
+    const current = deck.getCurrentSlide();
+    const overview = deck.isOverview();
+    for (const slide of deck.getSlides()) {
+      const hidden = !overview && slide !== current;
+      if (hidden && slide.contains(document.activeElement)) deck.getRevealElement().focus({ preventScroll: true });
+      slide.inert = hidden;
+      slide.setAttribute('aria-hidden', String(hidden));
+      for (const fragment of slide.querySelectorAll('.fragment')) {
+        const hiddenFragment = !fragment.classList.contains('visible');
+        if (hiddenFragment && fragment.contains(document.activeElement)) deck.getRevealElement().focus({ preventScroll: true });
+        fragment.inert = hiddenFragment;
+        fragment.setAttribute('aria-hidden', String(hiddenFragment));
+      }
+    }
+  }
+
+  function writeLocation() {
+    if (restoring) return;
+    const slides = deck.getSlides();
+    const params = new URLSearchParams(location.hash.slice(1));
+    params.set('slide', String(slides.indexOf(deck.getCurrentSlide()) + 1));
+    params.set('step', String((deck.getIndices().f ?? -1) + 1));
+    // Замена fragment сохраняет запись истории также в opaque srcdoc Firefox.
+    const hash = '#' + params.toString();
+    if (location.hash !== hash) location.replace(location.href.split('#')[0] + hash);
+  }
+
+  function integer(value, fallback) {
+    if (value === null || !/^\d+$/.test(value)) return fallback;
+    const number = Number(value);
+    return Number.isSafeInteger(number) ? number : fallback;
+  }
+
+  function restoreLocation() {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const slides = deck.getSlides();
+    const index = Math.min(slides.length - 1, Math.max(0, integer(params.get('slide'), 1) - 1));
+    const target = slides[index];
+    // Reveal нормализует data-fragment-index при инициализации.
+    const fragmentCount = new Set(Array.from(target.querySelectorAll('.fragment'), node => node.dataset.fragmentIndex)).size;
+    const step = Math.min(fragmentCount, integer(params.get('step'), 0));
+    const indices = deck.getIndices(target);
+    restoring = true;
+    deck.slide(indices.h, indices.v, step - 1);
+    restoring = false;
+    synchronizeFocus();
+    writeLocation();
+  }
+
+  function changed() {
+    synchronizeFocus();
+    writeLocation();
+  }
+  for (const event of ['slidechanged', 'fragmentshown', 'fragmenthidden']) deck.on(event, changed);
+  for (const event of ['overviewshown', 'overviewhidden']) deck.on(event, synchronizeFocus);
+  deck.on('ready', synchronizeFocus);
+
+  await deck.initialize({
+    embedded: true, width: 1920, height: 1080, center: false,
+    keyboardCondition: () => {
+      const focused = document.activeElement;
+      return document.hasFocus() && deck.getRevealElement().contains(focused)
+        && !focused.closest('button, select, a, input, textarea, summary')
+        && !focused.isContentEditable;
+    },
+    postMessage: false, postMessageEvents: false,
+    hash: false, history: false, view: 'slide', scrollActivationWidth: null,
+    controls: true, controlsTutorial: false, controlsBackArrows: 'visible', progress: true, slideNumber: 'c/t',
+    touch: true, overview: true, fragments: true, autoAnimate: !reducedMotion.matches,
+    transition: reducedMotion.matches ? 'none' : 'slide', margin: 0.04, minScale: 0.05, maxScale: 2
+  });
+  // Доступные имена штатных controls соответствуют языку презентации.
+  for (const [direction, label] of Object.entries({left: 'Предыдущий шаг', right: 'Следующий шаг', up: 'Слайд выше', down: 'Слайд ниже'})) {
+    const button = deck.getRevealElement().querySelector('.controls .navigate-' + direction);
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+  }
+  // Горизонтальная капсула использует штатные элементы и состояние Reveal.
+  const root = deck.getRevealElement();
+  const navigation = document.createElement('nav');
+  navigation.className = 'deck-navigation';
+  navigation.setAttribute('aria-label', 'Навигация по презентации');
+  root.append(navigation);
+  const progress = root.querySelector('.progress');
+  navigation.append(root.querySelector('.controls'), root.querySelector('.slide-number'), progress);
+  // У компактной дорожки собственные координаты; Reveal по умолчанию считает по всему viewport.
+  progress.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const bounds = progress.getBoundingClientRect();
+    const slides = deck.getSlides();
+    const ratio = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    const index = Math.min(slides.length - 1, Math.floor(ratio * slides.length));
+    const target = deck.getIndices(slides[index]);
+    deck.slide(target.h, target.v, -1);
+  }, true);
+  restoreLocation();
+  addEventListener('popstate', restoreLocation);
+  addEventListener('hashchange', restoreLocation);
+  reducedMotion.addEventListener('change', () => {
+    deck.configure({ transition: reducedMotion.matches ? 'none' : 'slide', autoAnimate: !reducedMotion.matches });
+  });
+})();
+</script>
+</body>
+</html>
