@@ -73,6 +73,14 @@ opencode                 # открыть папку ai-basics-mas
 | _дд.мм_ | 2 · «проверь мой код» | `avg([4,5,3])→4.0`, `avg([])→ZeroDivisionError` | | ⏳ |
 | _дд.мм_ | 3 · «найди ошибку» | `grades.sort()` → `None`, разбирает студент | | ⏳ |
 
+### 4.2. Провайдер модели — Cloud.ru Foundation Models (РФ-контур)
+
+Модель подключается через OpenAI-совместимый API Cloud.ru: `https://foundation-models.api.cloud.ru/v1`. Провайдер `cloudru` описан в `opencode.json` (`package: @opencode/ai/providers/openai-compatible`).
+
+- **Ключ в репозиторий не попадает.** Он вводится в OpenCode: `/connect` → **Other** → Provider ID `cloudru` → вставить Key Secret (или задаётся переменной окружения `CLOUDRU_API_KEY`).
+- **Где взять ключ:** консоль Cloud.ru → AI Factory → Foundation Models → API-ключи → Создать ключ (тип «Сервисный», срок действия 30 дней) → сохранить Key Secret (показывается один раз).
+- **Модели в `opencode.json`** (все с Function Calling по каталогу Cloud.ru): `cloudru/qwen3-coder-next` (по умолчанию), `cloudru/gpt-oss-120b`, `cloudru/gigachat-3-pro`.
+
 ## 5. Безопасность и этика
 
 - **Минимальные права:** `shell` разрешён только `executor`; `edit` и `webfetch` запрещены всем; субагенты не вызывают других субагентов (`subagent: deny`).
