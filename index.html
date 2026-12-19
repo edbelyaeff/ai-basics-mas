@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ не заменяет — ИИ усиливает · тренажёр для базового модуля по ИИ</title>
+<meta name="description" content="Мультиагентная система-тренажёр для базового модуля по ИИ: 5 агентов, 3 навыка, кейсы-ловушки. 1 курс, 09.03.01 / 09.03.03.">
+<link rel="canonical" href="https://soft-bi.ru/">
+<meta property="og:title" content="ИИ не заменяет — ИИ усиливает">
+<meta property="og:description" content="Мультиагентная система-тренажёр для базового модуля по ИИ: 5 агентов, 3 навыка, кейсы-ловушки.">
+<meta property="og:url" content="https://soft-bi.ru/">
+<meta property="og:type" content="website">
+<link data-iskra-resource="fontsource-golos-text-wght" integrity="sha256-Hkh4O2eEc2ABuogPSTVjnOV6Nt3NR11lDQ9J/MzmsbQ=" crossorigin="anonymous" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/golos-text@5.3.0/wght.css">
+<link data-iskra-resource="fontsource-jura-wght" integrity="sha256-NvVpSzKwUIhNplEV9dQ2m+7ItsSZTvdzVjTsXexDHKo=" crossorigin="anonymous" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jura@5.3.0/wght.css">
+<link data-iskra-resource="fontsource-exo-2-wght" integrity="sha256-3AJpWh/QPLYIg0p/MtQC7Rjf1e4P9serC4iC9aSCOec=" crossorigin="anonymous" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/exo-2@5.3.0/wght.css">
+<link data-iskra-resource="fontsource-jetbrains-mono-wght" integrity="sha256-gNkO6aKbhnPE3/2vVYnpiBQpUhjTcaYiepqR1WMlD28=" crossorigin="anonymous" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.0/wght.css">
+<style>
+  :root {
+    --night: #1c1a18; --paper: #ece7dc; --ink: #1c1a18;
+    --accent: #f59e0b; --muted: #a89f93; --line: #39332d;
+    --font-display: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+    --font-text: "Jura Variable", "Jura", system-ui, sans-serif;
+    --font-label: "Exo 2 Variable", "Exo 2", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--night); color: var(--paper); font-family: var(--font-text); font-size: 20px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  .label { display: inline-block; font-family: var(--font-label); font-size: 14px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.03em; line-height: 1.02; margin: 0; }
+  h1 { font-size: clamp(44px, 7.2vw, 104px); text-transform: uppercase; letter-spacing: -.045em; }
+  h2 { font-size: clamp(30px, 4vw, 56px); margin: 10px 0 26px; }
+  h3 { font-size: 24px; }
+  p { margin: 0 0 18px; }
+  .hero { padding: 110px 0 90px; border-bottom: 1px solid var(--line); }
+  .hero h1 { margin: 26px 0 28px; }
+  .accent { color: var(--accent); }
+  .lead { max-width: 760px; font-size: clamp(20px, 2.2vw, 28px); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-family: var(--font-label); font-size: 16px; font-weight: 600; letter-spacing: .02em; transition: border-color .18s, background-color .18s, color .18s; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #1c1a18; }
+  .btn-primary:hover { background: #ffb52e; color: #1c1a18; }
+  .band { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  .quote { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 4.4vw, 56px); letter-spacing: -.035em; line-height: 1.05; text-transform: uppercase; margin: 18px 0 26px; }
+  .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+  .card .k { display: block; font-family: var(--font-mono); font-size: 16px; color: var(--accent); margin-bottom: 8px; }
+  .card p { margin: 0; }
+  .agents { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .agent { border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .agent.root { border-color: var(--accent); background: rgba(245, 158, 11, .08); }
+  .agent h3 { font-family: var(--font-mono); font-size: 20px; font-weight: 700; letter-spacing: 0; }
+  .agent .tag { display: inline-block; margin: 8px 0 10px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-label); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .agent p { margin: 0; font-size: 17px; line-height: 1.4; }
+  .small { font-size: 17px; color: var(--muted); }
+  .light { background: var(--paper); color: var(--ink); --accent: #a86400; --line: #c9bda9; --muted: #6b6157; }
+  .scenarios { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .scenarios li { border-top: 2px solid var(--accent); padding-top: 18px; }
+  .scenarios h3 { margin-bottom: 10px; }
+  .scenarios p { margin: 0; font-size: 18px; }
+  .code { margin: 0 0 22px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px; background: #141210; color: #ece7dc; font-family: var(--font-mono); font-size: 16px; line-height: 1.6; overflow: auto; white-space: pre; }
+  code { font-family: var(--font-mono); font-size: .92em; }
+  .checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .checks li { padding-left: 28px; position: relative; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: .55em; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+  footer.band { padding: 56px 0 72px; border-bottom: 0; }
+  footer .actions { margin-top: 22px; }
+  footer .btn { font-size: 14px; }
+  @media (max-width: 900px) {
+    .cards3, .agents, .scenarios { grid-template-columns: 1fr; }
+    .hero { padding: 64px 0 56px; }
+    .band { padding: 48px 0; }
+    .wrap { padding: 0 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="label">Базовый модуль по ИИ · 1 курс · 09.03.01 / 09.03.03</span>
+    <h1>ИИ не заменяет —<br><span class="accent">ИИ усиливает</span></h1>
+    <p class="lead">Мультиагентная система-тренажёр: факт о работе кода подтверждает запуск, а не текстовая модель.</p>
+    <nav class="actions" aria-label="Ссылки проекта">
+      <a class="btn btn-primary" href="presentation.html">Открыть презентацию →</a>
+      <a class="btn" href="https://github.com/edbelyaeff/ai-basics-mas">Репозиторий на GitHub</a>
+      <a class="btn" href="#arch">Как устроено</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="problem-title">
+  <div class="wrap">
+    <span class="label">Проблема</span>
+    <p class="quote" id="problem-title">«Зачем мне это учить,<br>если ИИ уже всё делает?»</p>
+    <p>Первокурсник приходит на модуль по ИИ с этим вопросом. Языковая модель отвечает уверенно и правдоподобно — и в коде ошибается в деталях, невидимых без запуска. Пока студент не умеет ставить задачу, проверять результат и находить ошибку, ИИ для него не инструмент, а оракул.</p>
+    <p class="small">Целевая аудитория: студенты 1 курса двух ИТ-направлений и преподаватель базового модуля по ИИ.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="answer-title">
+  <div class="wrap">
+    <span class="label">Ответ системы</span>
+    <h2 id="answer-title">Не спорить с вопросом — дать студенту это пережить</h2>
+    <div class="cards3">
+      <div class="card"><span class="k">спецификация</span><p>задаёт студент, не модель</p></div>
+      <div class="card"><span class="k">проверка</span><p>факт из исполнения кода</p></div>
+      <div class="card"><span class="k">ревизия</span><p>найти ошибку до того, как поверил</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="arch" aria-labelledby="arch-title">
+  <div class="wrap">
+    <span class="label">Архитектура</span>
+    <h2 id="arch-title">Пять агентов, один координатор</h2>
+    <div class="agents">
+      <article class="agent root">
+        <h3>@coordinator</h3><span class="tag">primary</span>
+        <p>не решает сам — определяет тип запроса и назначает субагента</p>
+      </article>
+      <article class="agent">
+        <h3>@socratic</h3><span class="tag">subagent</span>
+        <p>наводящие вопросы, без готового ответа</p>
+      </article>
+      <article class="agent">
+        <h3>@executor</h3><span class="tag">subagent</span>
+        <p>запускает Python и возвращает факт</p>
+      </article>
+      <article class="agent">
+        <h3>@critic</h3><span class="tag">subagent</span>
+        <p>учебная ловушка: найдите ошибку ИИ</p>
+      </article>
+      <article class="agent">
+        <h3>@reviewer</h3><span class="tag">subagent</span>
+        <p>вердикт по рубрике</p>
+      </article>
+    </div>
+    <p class="small" style="margin-top:22px">Скиллы: <code>write-then-verify</code> · <code>debug-without-answer</code> · <code>hallucination-hunt</code></p>
+    <p class="small">Права: <code>bash</code> разрешён только <code>executor</code>; <code>edit</code> и <code>webfetch</code> запрещены всем; субагенты не вызывают субагентов.</p>
+  </div>
+</section>
+
+<section class="band light" aria-labelledby="scenarios-title">
+  <div class="wrap">
+    <span class="label">Три сценария</span>
+    <h2 id="scenarios-title">Что происходит на занятии</h2>
+    <ol class="scenarios">
+      <li>
+        <h3>«Напиши функцию»</h3>
+        <p>@coordinator → @socratic: четыре поля спецификации. Готового кода студент не получает.</p>
+      </li>
+      <li>
+        <h3>«Проверь мой код»</h3>
+        <p>@executor: avg([4,5,3]) → 4.0, avg([]) → ZeroDivisionError. Факт получен запуском.</p>
+      </li>
+      <li>
+        <h3>«Найди ошибку в ответе ИИ»</h3>
+        <p>@critic: grades.sort() возвращает None — ошибку находит студент, @executor подтверждает.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="run-title">
+  <div class="wrap">
+    <span class="label">Запуск в OpenCode</span>
+    <h2 id="run-title">Своими глазами</h2>
+    <pre class="code">opencode
+@coordinator      # основной агент: маршрутизирует запрос
+@executor         # запустить код и увидеть факт
+@critic           # получить учебную ловушку
+@reviewer         # вердикт по рубрике</pre>
+    <p>Скиллы подключаются по <code>description</code>: «спецификация», «код не работает — подскажи без ответа», «найди ошибку в ответе ИИ».</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="ethics-title">
+  <div class="wrap">
+    <span class="label">Безопасность и этика</span>
+    <h2 id="ethics-title">Что зашито в систему</h2>
+    <ul class="checks">
+      <li>Минимальные права: <code>bash</code> только у <code>executor</code>, <code>edit</code> и <code>webfetch</code> запрещены всем.</li>
+      <li>Защита от галлюцинаций: факт подтверждается запуском, а не текстом модели.</li>
+      <li>Ловушки маркируются: <code>critic</code> объявляет «это учебная ловушка».</li>
+      <li>Академическая честность: готовый ответ не выдаётся.</li>
+      <li>Персональные данные: примеры обезличены, ФИО и оценки не сохраняются.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p class="small">Проект курса «ИИ для преподавателя» · Эдуард Беляев · Казанский государственный энергетический университет</p>
+    <nav class="actions" aria-label="Ссылки">
+      <a class="btn" href="presentation.html">Презентация</a>
+      <a class="btn" href="https://github.com/edbelyaeff/ai-basics-mas/blob/main/README.md">README.md</a>
+      <a class="btn" href="https://github.com/edbelyaeff/ai-basics-mas">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
