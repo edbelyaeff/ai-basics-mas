@@ -1,14 +1,13 @@
 ---
 description: "Находит ошибку в правдоподобном ответе ИИ: даёт студенту учебный кейс-ловушку и не раскрывает ответ до его попытки"
 mode: subagent
-permission:
-  edit: deny
-  bash: deny
-  webfetch: deny
-  task: deny
-  skill:
-    "*": deny
-    "hallucination-hunt": allow
+permissions:
+  - { action: "edit", resource: "*", effect: "deny" }
+  - { action: "shell", resource: "*", effect: "deny" }
+  - { action: "webfetch", resource: "*", effect: "deny" }
+  - { action: "subagent", resource: "*", effect: "deny" }
+  - { action: "skill", resource: "*", effect: "deny" }
+  - { action: "skill", resource: "hallucination-hunt", effect: "allow" }
 ---
 
 # Роль

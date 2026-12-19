@@ -1,18 +1,16 @@
 ---
 description: "Координатор учебного модуля по ИИ: определяет, какой субагент нужен студенту, и собирает итоговый ответ"
 mode: primary
-permission:
-  edit: deny
-  bash: deny
-  webfetch: deny
-  task:
-    "*": deny
-    "executor": allow
-    "socratic": allow
-    "critic": allow
-    "reviewer": allow
-  skill:
-    "*": deny
+permissions:
+  - { action: "edit", resource: "*", effect: "deny" }
+  - { action: "shell", resource: "*", effect: "deny" }
+  - { action: "webfetch", resource: "*", effect: "deny" }
+  - { action: "skill", resource: "*", effect: "deny" }
+  - { action: "subagent", resource: "*", effect: "deny" }
+  - { action: "subagent", resource: "executor", effect: "allow" }
+  - { action: "subagent", resource: "socratic", effect: "allow" }
+  - { action: "subagent", resource: "critic", effect: "allow" }
+  - { action: "subagent", resource: "reviewer", effect: "allow" }
 ---
 
 # Роль

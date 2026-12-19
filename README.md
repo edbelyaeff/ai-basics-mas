@@ -13,13 +13,13 @@
 
 ## 2. Архитектура
 
-| Агент | Роль | Права (permission) |
+| Агент | Роль | Права (permissions V2) |
 | --- | --- | --- |
-| `coordinator` (primary) | Координатор: выбирает субагента и собирает ответ | `edit: deny`, `bash: deny`, `webfetch: deny`; `task`: только 4 субагента |
-| `executor` (subagent) | Запускает Python-код на тестах, возвращает факт: прошёл / упал и какой вывод | `bash: allow`, `edit: deny`, `webfetch: deny` |
-| `socratic` (subagent) | Наставник: наводящие вопросы, готового ответа не даёт | всё `deny`; скиллы `write-then-verify`, `debug-without-answer` |
-| `critic` (subagent) | «Найди подвох»: показывает правдоподобный, но ошибочный ответ ИИ | всё `deny`; скилл `hallucination-hunt` |
-| `reviewer` (subagent) | Оценка ответа студента по рубрике | всё `deny`, `task: deny` |
+| `coordinator` (primary) | Координатор: выбирает субагента и собирает ответ | `edit`/`shell`/`webfetch`/`skill` — deny; `subagent` — только 4 субагента |
+| `executor` (subagent) | Запускает Python-код на тестах, возвращает факт: прошёл / упал и какой вывод | `shell: allow`; `edit`/`webfetch`/`subagent`/`skill` — deny |
+| `socratic` (subagent) | Наставник: наводящие вопросы, готового ответа не даёт | всё deny; `skill` — `write-then-verify`, `debug-without-answer` |
+| `critic` (subagent) | «Найди подвох»: показывает правдоподобный, но ошибочный ответ ИИ | всё deny; `skill` — `hallucination-hunt` |
+| `reviewer` (subagent) | Оценка ответа студента по рубрике | всё deny (только текст) |
 
 Скиллы: `write-then-verify` (спецификация и критерий проверки от студента до решения), `debug-without-answer` (подсказки вместо готового фикса), `hallucination-hunt` (разбор кейсов-ловушек).
 Материалы: `references/rubric.md` — рубрика оценки; `references/trap-cases.md` — три кейса-ловушки на типовых ошибках первокурсников по Python; `references/demo-script.md` — сквозной прогон; `references/spec-checklist.md` — чек-лист спецификации.
@@ -75,7 +75,7 @@ opencode                 # открыть папку ai-basics-mas
 
 ## 5. Безопасность и этика
 
-- **Минимальные права:** `bash` разрешён только `executor`; `edit` и `webfetch` запрещены всем остальным; субагенты не вызывают других субагентов (`task: deny`).
+- **Минимальные права:** `shell` разрешён только `executor`; `edit` и `webfetch` запрещены всем; субагенты не вызывают других субагентов (`subagent: deny`).
 - **Защита от галлюцинаций:** факт о работе кода подтверждается запуском (`executor`), а не текстом модели; выход в интернет закрыт.
 - **Ловушки маркируются:** `critic` всегда объявляет «это учебная ловушка», а после ответа студента раскрывает разбор — иначе ИИ сам обманывал бы студента.
 - **Академическая честность:** готовый ответ не выдаётся; `socratic` работает наводящими вопросами.

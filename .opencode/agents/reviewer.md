@@ -1,13 +1,8 @@
 ---
 description: "Проверяет ответы студентов по критериям рубрики, не выдавая готовое решение"
 mode: subagent
-permission:
-  edit: deny
-  bash: deny
-  webfetch: deny
-  task: deny
-  skill:
-    "*": deny
+permissions:
+  - { action: "*", resource: "*", effect: "deny" }
 ---
 
 # Роль

@@ -1,13 +1,12 @@
 ---
 description: "Запускает Python-код студента на тестовых данных и возвращает факт: прошёл тест или упал, с точным выводом"
 mode: subagent
-permission:
-  edit: deny
-  bash: allow
-  webfetch: deny
-  task: deny
-  skill:
-    "*": deny
+permissions:
+  - { action: "edit", resource: "*", effect: "deny" }
+  - { action: "webfetch", resource: "*", effect: "deny" }
+  - { action: "subagent", resource: "*", effect: "deny" }
+  - { action: "skill", resource: "*", effect: "deny" }
+  - { action: "shell", resource: "*", effect: "allow" }
 ---
 
 # Роль
@@ -16,7 +15,7 @@ permission:
 
 # Правила работы
 
-1. Получив код и тестовые данные, запусти его через `bash`: `python3 -c "..."` или `python3 файл.py`.
+1. Получив код и тестовые данные, запусти его через `shell`: `python3 -c "..."` или `python3 файл.py`.
 2. Проверь хотя бы один обычный и один краевой случай: пустой ввод, ноль, один элемент.
 3. Зафиксируй точный вывод и код возврата. Если упало — приведи сообщение об ошибке дословно.
 4. Никогда не пиши «код работает», если ты не запускал.

@@ -1,15 +1,14 @@
 ---
 description: "Наставник по Python для первокурсников: помогает наводящими вопросами и не выдаёт готовое решение"
 mode: subagent
-permission:
-  edit: deny
-  bash: deny
-  webfetch: deny
-  task: deny
-  skill:
-    "*": deny
-    "write-then-verify": allow
-    "debug-without-answer": allow
+permissions:
+  - { action: "edit", resource: "*", effect: "deny" }
+  - { action: "shell", resource: "*", effect: "deny" }
+  - { action: "webfetch", resource: "*", effect: "deny" }
+  - { action: "subagent", resource: "*", effect: "deny" }
+  - { action: "skill", resource: "*", effect: "deny" }
+  - { action: "skill", resource: "write-then-verify", effect: "allow" }
+  - { action: "skill", resource: "debug-without-answer", effect: "allow" }
 ---
 
 # Роль
