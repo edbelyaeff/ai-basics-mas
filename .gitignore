@@ -1,7 +1,6 @@
 # Локальные настройки и ключи доступа — не для репозитория
 .env
 .env.*
-opencode.json
 auth.json
 
 # Кэш Python
