@@ -2,7 +2,12 @@
 description: "Проверяет ответы студентов по критериям рубрики, не выдавая готовое решение"
 mode: subagent
 permissions:
-  - { action: "*", resource: "*", effect: "deny" }
+  - { action: "edit", resource: "*", effect: "deny" }
+  - { action: "shell", resource: "*", effect: "deny" }
+  - { action: "webfetch", resource: "*", effect: "deny" }
+  - { action: "subagent", resource: "*", effect: "deny" }
+  - { action: "skill", resource: "*", effect: "deny" }
+  - { action: "read", resource: "*", effect: "allow" }
 ---
 
 # Роль
