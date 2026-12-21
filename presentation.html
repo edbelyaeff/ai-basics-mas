@@ -234,6 +234,7 @@
             <tr><td><b>socratic</b></td><td class="mono">subagent</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td></tr>
             <tr><td><b>critic</b></td><td class="mono">subagent</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td></tr>
             <tr><td><b>reviewer</b></td><td class="mono">subagent</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td><td class="mono no">✗</td></tr>
+            <tr><td style="font-size:22px">read разрешён только reviewer — читать rubric.md и сдачу; edit/запись закрыты всем</td><td></td><td></td><td></td><td></td><td></td></tr>
           </tbody>
         </table>
         <div class="grow"><p class="lead" style="font-size:30px">Почему МАС, а не один промпт: <span class="accent">разные роли → разные права</span>. Право исполнять код есть только там, где без него нельзя.</p></div>
@@ -246,6 +247,22 @@
         <p class="qmark t lg" style="color:var(--ink)">Больше разнообразие агентов —<br>меньше контекст на&nbsp;каждого.</p>
         <p class="lead fill" style="margin-top:30px">Один всемогущий промпт не отвечает ни на один сценарий точно. Здесь каждый агент делает одно: <b>socratic</b> — учит думать, <b>executor</b> — даёт факт из Python, <b>critic</b> — тренирует недоверие, <b>reviewer</b> — меряет по рубрике. Координатор их только сводит.</p>
         <div class="grow"><span class="foot">Рубрика · критерий · ловушка вынесены в references/ — открываются по необходимости</span></div>
+      </div>
+    </section>
+
+    <section data-theme="light" aria-label="Курс на 36 часов">
+      <div class="slide-content">
+        <span class="label">Не одно занятие · весь модуль</span>
+        <h2 class="t md" style="color:var(--ink)">Один проект на 36 ак.ч. лабораторных</h2>
+        <table class="tbl fill">
+          <thead><tr><th>Такт</th><th>Студент</th><th>Преподаватель</th></tr></thead>
+          <tbody>
+            <tr><td><b>Каждая лаба</b></td><td class="mono">проверь lab-01 s-007</td><td class="mono">новое задание lab-02: тема</td></tr>
+            <tr><td><b>После сдачи</b></td><td>правит до SUMMARY 3/3</td><td class="mono">сводка lab-01</td></tr>
+            <tr><td><b>Точка</b></td><td>билет + вердикт по рубрике</td><td class="mono">ловушка по lab-01</td></tr>
+          </tbody>
+        </table>
+        <div class="grow panel"><p class="big" style="font-size:32px">Новая лабораторная = 2 файла: <span class="mono">task.md</span> + <span class="mono">tests.py</span>. Агенты не меняются.</p><p class="sub">course/: program.md (сетка 36 ч) · labs/ · submissions/ (анонимные id) · results/ — весь контекст в файлах</p></div>
       </div>
     </section>
 
@@ -339,7 +356,8 @@
             <tr><td>Права V2: shell только у executor, edit/webfetch нигде</td><td class="yes">✅ проверено скриптом</td></tr>
             <tr><td>Python-выводы всех кейсов-ловушек</td><td class="yes">✅ выполнены в Python</td></tr>
             <tr><td>Репозиторий на GitHub + витрина на домене soft-bi.ru</td><td class="yes">✅ опубликовано</td></tr>
-            <tr><td>Живой прогон сценариев в OpenCode</td><td style="color:#b42a16">⚠️ на вашей машине</td></tr>
+            <tr><td>Срез курса: course/ с lab-01, tests.py, навык lab-check (тесты проверены запуском)</td><td class="yes">✅ собрано</td></tr>
+            <tr><td>Живой прогон сценариев в OpenCode (GigaChat 4 708B, Cloud.ru)</td><td class="yes">✅ логи в README 4.1</td></tr>
             <tr><td>Финальный формат сдачи</td><td style="color:#b42a16">⏳ ждём ответ куратора</td></tr>
           </tbody>
         </table>
@@ -352,8 +370,8 @@
         <span class="label">Дорожная карта · 6 дней</span>
         <h2 class="t md">К 25.12 — рабочий прогон и репозиторий</h2>
         <div class="tl fill">
-          <div class="ev"><span class="dt">19.12</span><div class="tx">Сегодня · каркас МАС, репозиторий на GitHub и витрина опубликованы</div></div>
-          <div class="ev"><span class="dt">20–21.12</span><div class="tx">Прогон в OpenCode: 3 сценария + ловушки на своих данных</div></div>
+          <div class="ev"><span class="dt">19.12</span><div class="tx">Каркас МАС, репозиторий на GitHub и витрина опубликованы</div></div>
+          <div class="ev"><span class="dt">20–21.12</span><div class="tx">Прогон в OpenCode (GigaChat, Cloud.ru) + срез курса: cycle «код → агент → проверка» на 36 ч</div></div>
           <div class="ev"><span class="dt">22.12, 09:00</span><div class="tx">Консультация · прототип, схема архитектуры, вопрос по формату</div></div>
           <div class="ev"><span class="dt">23–24.12</span><div class="tx">Лог прогона в README, доупаковка архива к сдаче</div></div>
           <div class="ev"><span class="dt">25.12</span><div class="tx">Сдача · GIT-репозиторий + презентация + демо-прогон</div></div>

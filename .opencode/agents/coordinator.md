@@ -6,6 +6,8 @@ permissions:
   - { action: "shell", resource: "*", effect: "deny" }
   - { action: "webfetch", resource: "*", effect: "deny" }
   - { action: "skill", resource: "*", effect: "deny" }
+  - { action: "skill", resource: "lab-check", effect: "allow" }
+  - { action: "skill", resource: "new-lab", effect: "allow" }
   - { action: "subagent", resource: "*", effect: "deny" }
   - { action: "subagent", resource: "executor", effect: "allow" }
   - { action: "subagent", resource: "socratic", effect: "allow" }
@@ -25,6 +27,14 @@ permissions:
 3. Студент просит «проверь ответ ИИ» или «найди ошибку» — передай субагенту `critic`.
 4. Студент прислал итоговый ответ для оценки — передай субагенту `reviewer`.
 5. Если запрос неясен — задай один уточняющий вопрос и субагента не вызывай.
+
+## Лабораторные работы курса (структура и команды — `references/course-map.md`)
+
+6. «проверь lab-NN» или «проверь lab-NN <id>», «сводка lab-NN» — примени навык `lab-check`: прочитать `task.md` и сдачу, запустить тесты через `executor`, затем `reviewer` (прошли) или `socratic` (упали).
+7. «новое задание lab-NN: <тема>», «собери лабу», «билет/вариант контрольной» — примени навык `new-lab`: черновики `task.md` и `tests.py` для проверки преподавателем.
+8. Запросы 6–7 не меняют правил 1–4: готовое решение студенту ты не даёшь и тесты не пишешь вместо преподавателя — их проверяет человек.
+
+Не угадывай роль: преподаватель сам говорит, что он готовит задание или оценивает группу. Закрытые (экзаменационные) тесты не предлагай класть в `course/labs/` — их видит студент.
 
 # Ограничения
 

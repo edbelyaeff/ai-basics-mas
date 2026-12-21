@@ -19,10 +19,22 @@
 | `executor` (subagent) | Запускает Python-код на тестах, возвращает факт: прошёл / упал и какой вывод | `shell: allow`; `edit`/`webfetch`/`subagent`/`skill` — deny |
 | `socratic` (subagent) | Наставник: наводящие вопросы, готового ответа не даёт | всё deny; `skill` — `write-then-verify`, `debug-without-answer` |
 | `critic` (subagent) | «Найди подвох»: показывает правдоподобный, но ошибочный ответ ИИ | всё deny; `skill` — `hallucination-hunt` |
-| `reviewer` (subagent) | Оценка ответа студента по рубрике | всё deny (только текст) |
+| `reviewer` (subagent) | Оценка ответа студента по рубрике | `read: allow` (рубрика и сдача); `edit`/`shell`/`webfetch`/`subagent`/`skill` — deny |
 
-Скиллы: `write-then-verify` (спецификация и критерий проверки от студента до решения), `debug-without-answer` (подсказки вместо готового фикса), `hallucination-hunt` (разбор кейсов-ловушек).
-Материалы: `references/rubric.md` — рубрика оценки; `references/trap-cases.md` — три кейса-ловушки на типовых ошибках первокурсников по Python; `references/demo-script.md` — сквозной прогон; `references/spec-checklist.md` — чек-лист спецификации.
+Скиллы: `write-then-verify` (спецификация и критерий проверки от студента до решения), `debug-without-answer` (подсказки вместо готового фикса), `hallucination-hunt` (разбор кейсов-ловушек), `lab-check` (приёмка лабораторной: `task.md` → `tests.py` → вердикт), `new-lab` (сборка нового задания: `task.md` + `tests.py`).
+Материалы: `references/rubric.md` — рубрика оценки; `references/trap-cases.md` — три кейса-ловушки на типовых ошибках первокурсников по Python; `references/demo-script.md` — сквозной прогон; `references/spec-checklist.md` — чек-лист спецификации; `references/course-map.md` — карта курса на 36 ч; `references/lab-template.md` — шаблон лабораторной; `references/teacher-prompts.md` — запросы преподавателя.
+
+### 2.1. Один проект на весь курс (36 ак.ч.)
+
+МАС рассчитана не на одно занятие, а на цикл лабораторных всего курса: `course/program.md` — сетка 36 ч (вводная 2 + 8 лаб × 4 + защита 2), `course/labs/lab-NN/` — задание и тесты, `course/submissions/` — сдачи (анонимные id), `course/results/` — вердикты. **Новая лабораторная = два файла (`task.md` + `tests.py`), агенты не меняются.**
+
+Два контура на одной системе (границы — в `AGENTS.md`):
+- **студент:** `@coordinator проверь lab-01 s-007` → `executor` гоняет `tests.py`, при падении — наводящие вопросы `socratic`, при прохождении — балл `reviewer`;
+- **преподаватель:** `@coordinator сводка lab-01` (типовые ошибки группы), `@coordinator новое задание lab-02: <тема>` (черновик `task.md` + `tests.py` за минуты), `@critic ловушка по lab-01`.
+
+Границы: это папка OpenCode, а не веб-сервис с кабинетами; между сессиями агент ничего не помнит — весь контекст в файлах `course/`; закрытые экзаменационные тесты держатся отдельно (в `course/labs/` их видит студент).
+
+> ⚠️ Темы в `course/program.md` — заготовка под 1 курс 09.03.01/09.03.03; подставьте реальные из вашей РПД, механика цикла не меняется.
 
 ```mermaid
 flowchart LR
@@ -58,6 +70,11 @@ opencode                 # открыть папку ai-basics-mas
 @executor                # запустить код и увидеть факт
 @critic                  # получить учебную ловушку
 @reviewer                # вердикт по рубрике
+
+# Курс на 36 ч (папка course/, запросы — references/teacher-prompts.md):
+@coordinator проверь lab-01 s-007      # приёмка одной сдачи (lab-check)
+@coordinator сводка lab-01             # типовые ошибки группы
+@coordinator новое задание lab-02: <тема>   # черновик task.md + tests.py (new-lab)
 ```
 Скиллы подключаются по `description`: «спецификация», «код не работает — подскажи без ответа», «найди ошибку в ответе ИИ».
 

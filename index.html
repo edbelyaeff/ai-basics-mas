@@ -140,6 +140,7 @@
       <a href="#who">Кто есть кто</a>
       <a href="#how">Пошагово</a>
       <a href="#scenarios">Сценарии</a>
+      <a href="#course">Весь курс</a>
       <a href="#faq">Вопросы</a>
       <a href="#grade">Оценка</a>
     </nav>
@@ -306,6 +307,16 @@ cd ai-basics-mas</pre>
         <p>Поймаете ответ ИИ вида <code>top = grades.sort(reverse=True)</code>. Он правдоподобен. Он неверен: <code>sort()</code> сортирует на месте и возвращает <code>None</code>. Ваша задача — увидеть это. Разбор откроется только после вашей попытки.</p>
       </li>
     </ol>
+  </div>
+</section>
+
+<section class="band" id="course" aria-labelledby="cr-title">
+  <div class="wrap">
+    <span class="label">Не одно занятие · весь модуль</span>
+    <h2 id="cr-title">Как это работает на всём курсе</h2>
+    <p>Тренажёр рассчитан не на одну лабораторную, а на весь базовый модуль (36 ак.ч.): задания, ваши сдачи и вердикты живут в папке <code>course/</code>. Новая лабораторная — это два файла: <code>task.md</code> с заданием и <code>tests.py</code> с тестами. Агенты и правила при этом не меняются.</p>
+    <p>Ваш цикл по каждой лабе одинаковый: читаете <code>task.md</code> → заполняете 4 поля спецификации → пишете <code>solution.py</code> → <code>@coordinator проверь lab-NN &lt;ваш-id&gt;</code> → тесты прогоняет <code>@executor</code>, при падении <code>@socratic</code> задаёт вопросы, при прохождении <code>@reviewer</code> ставит балл по рубрике. Правите и повторяете, пока не <code>SUMMARY 3/3</code>.</p>
+    <p style="opacity:.85">В <code>course/</code> лежат открытые тесты — вы их видите и по ним учитесь формулировать критерий. Закрытые (экзаменационные) работы преподаватель держит отдельно от папки курса.</p>
   </div>
 </section>
 
